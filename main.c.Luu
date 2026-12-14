@@ -1,0 +1,55 @@
+#include "raylib.h"
+
+int main(void)
+{
+    InitWindow(800, 450, "Raylib - Fenetre");
+    SetTargetFPS(60);
+    Rectangle joueur= {100, 300, 30, 40};
+    SetExitKey(KEY_ESCAPE); // ECHAP ferme la fenetre (comportement par defaut)
+    float vy=0;
+
+    while (!WindowShouldClose())
+    {
+
+
+        if (IsKeyDown(KEY_RIGHT)&& joueur.x < 770) {
+            joueur.x +=5;
+        }
+        if (IsKeyDown(KEY_LEFT)&& joueur.x >0) {
+            joueur.x -=5;
+        }
+        if (IsKeyPressed(KEY_SPACE) && joueur.y >= 410) {
+            vy = -12;
+        }
+        if (IsKeyDown(KEY_UP)&& joueur.y >= 410) {
+            vy= -12;
+        }
+
+
+
+
+
+        vy += 0.5f;
+        joueur.y +=vy;
+        if (joueur.y >=410) {
+            joueur.y =410;
+            vy = 0;
+        }
+
+
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+        DrawText("Appuie sur ECHAP pouar quitter", 200, 200, 20, DARKGRAY);
+
+        DrawRectangleRec(joueur, RED );
+
+        EndDrawing();
+    }
+
+
+
+
+
+    CloseWindow();
+    return 0;
+}
